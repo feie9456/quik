@@ -46,5 +46,6 @@ interface SettingsView : QkViewContract<SettingsState> {
     fun showMessageLinkHandlingDialogPicker()
     fun showSwipeActions()
     fun showThemePicker()
+    fun showWebhookSettings()
     fun showAbout()
 }

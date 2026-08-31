@@ -77,6 +77,7 @@ class InjectionWorkerFactory @Inject constructor(
                 instance.filterRepo = filterRepo
                 instance.contactsRepo = contactRepo
             }
+            is ForwardSmsWorker -> instance.prefs = prefs
             is ReceiveMmsWorker -> {
                 instance.syncRepo = syncRepo
                 instance.activeConversationManager = activeConversationManager

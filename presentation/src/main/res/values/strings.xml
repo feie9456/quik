@@ -261,6 +261,23 @@
 
     <string name="settings_category_appearance">Appearance</string>
     <string name="settings_category_general">General</string>
+    <string name="settings_category_automation">Automation</string>
+    <string name="settings_webhook_title">SMS webhook</string>
+    <string name="settings_webhook_summary">Forward incoming SMS messages to an HTTP endpoint</string>
+    <string name="settings_webhook_description">Incoming SMS messages are queued with WorkManager and retried when the network is unavailable. Use HTTPS outside local debugging.</string>
+    <string name="settings_webhook_enabled">Enable SMS forwarding</string>
+    <string name="settings_webhook_url">Webhook URL</string>
+    <string name="settings_webhook_username">Basic Auth username</string>
+    <string name="settings_webhook_password">Basic Auth password</string>
+    <string name="settings_webhook_device_id">Device ID</string>
+    <string name="settings_webhook_test">Test</string>
+    <string name="settings_webhook_saved">Webhook settings saved</string>
+    <string name="settings_webhook_enable_first">Enable forwarding before testing</string>
+    <string name="settings_webhook_invalid_url">Enter a valid HTTP or HTTPS URL</string>
+    <string name="settings_webhook_test_queued">Test message queued</string>
+    <string name="settings_webhook_test_running">Sending test message…</string>
+    <string name="settings_webhook_test_success">Test message delivered</string>
+    <string name="settings_webhook_test_failed">Webhook rejected the test message (HTTP %1$d)</string>
     <string name="settings_category_qkreply">QK Reply</string>
 
     <string name="settings_theme_title">Theme</string>

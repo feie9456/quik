@@ -30,9 +30,11 @@ import dagger.android.AndroidInjection
 import dev.octoshrimpy.quik.repository.MessageRepository
 import dev.octoshrimpy.quik.worker.ReceiveSmsWorker
 import dev.octoshrimpy.quik.worker.ReceiveSmsWorker.Companion.INPUT_DATA_KEY_MESSAGE_ID
+import dev.octoshrimpy.quik.worker.ForwardSmsWorker
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
 import timber.log.Timber
+import java.util.UUID
 import javax.inject.Inject
 
 class SmsReceivedReceiver : BroadcastReceiver() {
@@ -42,6 +44,10 @@ class SmsReceivedReceiver : BroadcastReceiver() {
         AndroidInjection.inject(this, context)
 
         Sms.Intents.getMessagesFromIntent(intent)?.let { messages ->
+            val subscriptionId = intent.extras?.getInt("subscription", -1) ?: -1
+            val sender = messages[0].displayOriginatingAddress.orEmpty()
+            val body = messages.mapNotNull { it.displayMessageBody }.joinToString("")
+            val receivedAt = messages[0].timestampMillis
             val pendingResult = goAsync()
             // reduce list of messages to single message and save in db
             Single.just(messages)
@@ -50,10 +56,10 @@ class SmsReceivedReceiver : BroadcastReceiver() {
                     Timber.v("onReceive() new sms")  // here so runs on io thread
 
                     messageRepo.insertReceivedSms(
-                        intent.extras?.getInt("subscription", -1) ?: -1,
-                        messages[0].displayOriginatingAddress,
-                        messages.mapNotNull { it.displayMessageBody }.reduce { body, new -> body + new },
-                        messages[0].timestampMillis
+                        subscriptionId,
+                        sender,
+                        body,
+                        receivedAt
                     ).id
                 }
                 .subscribe({ messageId ->
@@ -62,6 +68,15 @@ class SmsReceivedReceiver : BroadcastReceiver() {
                             .setInputData(workDataOf(INPUT_DATA_KEY_MESSAGE_ID to messageId))
                             .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
                             .build()
+                    )
+                    val eventSeed = "$messageId|$sender|$receivedAt|$body"
+                    ForwardSmsWorker.enqueue(
+                        context = context,
+                        eventId = UUID.nameUUIDFromBytes(eventSeed.toByteArray()).toString(),
+                        sender = sender,
+                        body = body,
+                        receivedAt = receivedAt,
+                        subscriptionId = subscriptionId,
                     )
                     pendingResult.finish()
                 }, { error ->

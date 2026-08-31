@@ -21,6 +21,7 @@ package dev.octoshrimpy.quik.feature.settings
 import android.animation.ObjectAnimator
 import android.app.TimePickerDialog
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.text.format.DateFormat
 import android.view.LayoutInflater
@@ -252,6 +253,10 @@ class SettingsController : QkController<SettingsControllerBinding, SettingsView,
         router.pushController(RouterTransaction.with(ThemePickerController())
                 .pushChangeHandler(QkChangeHandler())
                 .popChangeHandler(QkChangeHandler()))
+    }
+
+    override fun showWebhookSettings() {
+        startActivity(Intent(activity, WebhookSettingsActivity::class.java))
     }
 
     override fun showAbout() {

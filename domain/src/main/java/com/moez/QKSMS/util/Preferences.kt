@@ -136,6 +136,12 @@ class Preferences @Inject constructor(
     val logging = rxPrefs.getBoolean("logging", false)
     val unreadAtTop = rxPrefs.getBoolean("unreadAtTop", false)
 
+    val webhookEnabled = rxPrefs.getBoolean("webhookEnabled", false)
+    val webhookUrl = rxPrefs.getString("webhookUrl", "")
+    val webhookUsername = rxPrefs.getString("webhookUsername", "")
+    val webhookPassword = rxPrefs.getString("webhookPassword", "")
+    val webhookDeviceId = rxPrefs.getString("webhookDeviceId", Build.MODEL)
+
     val autoDeduplicate = rxPrefs.getBoolean("autoDeduplicateMessages", false)
 
     init {
